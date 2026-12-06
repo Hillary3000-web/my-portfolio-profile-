@@ -1,5 +1,6 @@
 import { Syne, Inter, Space_Mono } from 'next/font/google'
 import './globals.css'
+import { SITE_URL } from '../lib/site'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -23,12 +24,12 @@ const spaceMono = Space_Mono({
 })
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
   title: 'Hillary Chukwuma Prince | Backend Engineer & Cloud Developer',
   description:
-    'Backend engineer with 1+ year of production experience in Django, NestJS, and Node.js. Transitioning to cloud infrastructure (AWS). Open to remote roles.',
-  keywords: ['backend engineer', 'cloud developer', 'Django', 'NestJS', 'Node.js', 'AWS', 'Nigeria', 'remote developer'],
+    'Backend engineer with 1+ year of production experience in Go, Django, NestJS, and Node.js. Transitioning to cloud infrastructure (AWS). Open to remote roles.',
+  keywords: ['backend engineer', 'cloud developer', 'Go', 'Django', 'NestJS', 'Node.js', 'GitHub Actions', 'AWS', 'Nigeria', 'remote developer'],
   authors: [{ name: 'Hillary Chukwuma Prince' }],
   openGraph: {
     title: 'Hillary Chukwuma Prince | Backend Engineer',

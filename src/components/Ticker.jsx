@@ -1,6 +1,8 @@
 const skills = [
-  'Django', 'NestJS', 'Node.js', 'Flask', 'PostgreSQL', 'Redis',
-  'React', 'Supabase', 'Firestore', 'Celery', 'WebSockets',
+  'Go', 'Gin', 'sqlc', 'Django', 'NestJS', 'Node.js', 'Flask',
+  'PostgreSQL', 'Redis', 'React', 'Next.js', 'PWA', 'Supabase',
+  'GitHub Actions', 'CI/CD', 'Vercel', 'Render',
+  'Firestore', 'Celery', 'WebSockets',
   'Groq / Llama 3.3', 'OpenCV', 'Tesseract', 'Scikit-learn',
   'AWS IAM', 'S3', 'CloudFront', 'ACM',
 ]
