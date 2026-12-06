@@ -7,7 +7,7 @@ export default function Footer() {
         </p>
         <div className="font-mono text-xs text-muted flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-          Hosted on AWS S3 + CloudFront
+          Deployed on Vercel · Checked by GitHub Actions
         </div>
       </div>
     </footer>

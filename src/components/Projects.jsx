@@ -6,10 +6,11 @@ const featured = [
   {
     num: '01',
     title: 'FlowState',
-    tag: 'AI · Productivity',
+    tag: 'Productivity · PWA',
     year: '2026',
-    desc: 'Built an AI-powered productivity platform end-to-end. Integrated Groq\'s Llama 3.3 70B for intelligent task management, handled the Django backend, PostgreSQL schema, Redis caching layer, and the React frontend.',
-    stack: ['React', 'Django', 'Groq / Llama 3.3 70B', 'PostgreSQL', 'Redis'],
+    desc: 'Tasks, daily habits and focus sessions in one app, built end-to-end. A Go API with type-safe SQL (sqlc) on Supabase Postgres, and a React app you can install on your phone. GitHub Actions tests every change, including applying, rolling back and re-applying every database migration on a real Postgres.',
+    stack: ['Go / Gin', 'sqlc', 'PostgreSQL', 'React 19', 'PWA', 'GitHub Actions CI'],
+    image: '/projects/flowstate.jpg',
     live: 'https://flow-state-liart.vercel.app',
     repo: 'https://github.com/Hillary3000-web/Flow-state',
     flagship: true,
@@ -21,6 +22,7 @@ const featured = [
     year: '2026',
     desc: 'Designed and shipped a cross-border healthcare payment platform by myself in one hackathon weekend. No team. Integrated Interswitch\'s payment API, built the Node.js backend and React frontend from scratch, and got it live under deadline pressure.',
     stack: ['Node.js / Express', 'React', 'Supabase', 'Interswitch Checkout API'],
+    image: '/projects/mediremit.jpg',
     live: 'https://mediremit-frontend.vercel.app',
   },
   {
@@ -30,6 +32,7 @@ const featured = [
     year: '2026',
     desc: 'Implemented and compared three text classification models — Naive Bayes, Logistic Regression, and SVM — with a Flask API serving live predictions. Built for a university ML course but went well beyond what was required.',
     stack: ['Flask', 'Scikit-learn', 'Python', 'NLP'],
+    image: '/projects/sentiment.jpg',
     live: 'https://sentiment-analysis-g0cf.onrender.com',
     repo: 'https://github.com/Hillary3000-web/sentiment-analysis',
   },
@@ -56,7 +59,7 @@ export default function Projects() {
 
         {/* Project rows */}
         <div>
-          {featured.map(({ num, title, tag, year, desc, stack, live, repo, flagship }, i) => (
+          {featured.map(({ num, title, tag, year, desc, stack, live, repo, flagship, image }, i) => (
             <div
               key={title}
               className="group border-b border-night-rule py-8 md:py-10 transition-colors duration-200 hover:bg-night-2 rounded-sm reveal"
@@ -86,6 +89,20 @@ export default function Projects() {
                     ))}
                   </div>
                 </div>
+
+                {image && (
+                  <a href={live || repo} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"
+                    className="block w-full md:w-60 lg:w-72 shrink-0 overflow-hidden rounded-sm border border-night-rule group-hover:border-accent/50 transition-colors duration-200">
+                    <img
+                      src={image}
+                      alt=""
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </a>
+                )}
 
                 <div className="flex md:flex-col gap-2 shrink-0">
                   {live && (

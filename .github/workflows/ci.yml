@@ -1,0 +1,39 @@
+# Builds the site and audits its dependencies on every pull request and every
+# push to main. Vercel deploys main once it's merged.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Check the export
+        run: test -f out/index.html && test -f out/sitemap.xml && test -f out/robots.txt
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high

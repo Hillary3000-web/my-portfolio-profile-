@@ -1,117 +1,99 @@
 # Hillary Chukwuma Prince — Portfolio
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwind-css)
-![AWS](https://img.shields.io/badge/AWS-S3_+_CloudFront-FF9900?style=for-the-badge&logo=amazon-aws)
+[![CI](https://github.com/Hillary3000-web/my-portfolio-profile-/actions/workflows/ci.yml/badge.svg)](https://github.com/Hillary3000-web/my-portfolio-profile-/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwind-css&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-deployed-000000?style=flat-square&logo=vercel)
 
-Personal portfolio for Hillary Chukwuma Prince — Backend Engineer based in Port Harcourt, Nigeria.
+Personal portfolio for Hillary Chukwuma Prince, a backend engineer based in Port Harcourt, Nigeria.
 
-## Tech Stack
+**Live:** [my-portfolio-profile-tpnb.vercel.app](https://my-portfolio-profile-tpnb.vercel.app)
+
+## Tech stack
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Next.js 14 (App Router, static export) |
-| UI | React 18 |
-| Styling | Tailwind CSS v3 with custom design tokens |
+| Framework | Next.js 16 (App Router, static export) |
+| UI | React 19 |
+| Styling | Tailwind CSS 3 with custom design tokens |
 | Fonts | Syne · Inter · Space Mono via `next/font/google` |
 | Animations | CSS keyframes + Intersection Observer (`useReveal`) |
 | Contact form | Formspree |
-| Deployment | AWS S3 + CloudFront + ACM (HTTPS) |
+| CI | GitHub Actions: build, export check, `npm audit` |
+| Hosting | Vercel (deploys `main` automatically) |
 
 ## Features
 
+- Featured projects with live screenshots, links to the running apps and their code
 - Scroll-reveal fade-up animations on every section
-- Infinite skills marquee ticker
-- Sticky nav that turns solid on scroll with mobile hamburger menu
+- Infinite skills marquee ticker (pauses on hover)
+- Sticky nav that turns solid on scroll, with a mobile menu
 - Dark "night" sections alternating with light canvas sections
-- Full SEO: Open Graph, Twitter Cards, JSON-LD structured data, `sitemap.xml`, `robots.txt`
+- SEO: Open Graph and Twitter cards, JSON-LD structured data, `sitemap.xml`, `robots.txt`
 
-## Project Structure
+## Project structure
 
 ```
 my-portfolio-profile-/
+├── .github/workflows/ci.yml     # Build + audit on every push and pull request
 ├── src/
 │   ├── app/
 │   │   ├── globals.css          # Tailwind base + reveal animation + ticker keyframes
-│   │   ├── layout.jsx           # Root layout — next/font, Metadata API, JSON-LD
-│   │   ├── page.jsx             # Home page — composes all sections
-│   │   ├── sitemap.js           # Dynamic /sitemap.xml
-│   │   └── robots.js            # Dynamic /robots.txt
+│   │   ├── layout.jsx           # Root layout: next/font, metadata, JSON-LD
+│   │   ├── page.jsx             # Home page: composes all sections
+│   │   ├── sitemap.js           # /sitemap.xml
+│   │   └── robots.js            # /robots.txt
 │   ├── components/
-│   │   ├── Nav.jsx              # Fixed navbar with mobile hamburger
-│   │   ├── Hero.jsx             # Hero with photo, headline, stat cards
+│   │   ├── Nav.jsx              # Fixed navbar with mobile menu
+│   │   ├── Hero.jsx             # Photo, headline, stats, resume download
 │   │   ├── About.jsx            # Bio + contact links
-│   │   ├── Ticker.jsx           # Infinite scrolling skills marquee
+│   │   ├── Ticker.jsx           # Scrolling skills marquee
 │   │   ├── Projects.jsx         # Featured projects + "also built" list
-│   │   ├── Infrastructure.jsx   # AWS architecture walkthrough
+│   │   ├── Infrastructure.jsx   # How the site is built and deployed
 │   │   ├── Contact.jsx          # Formspree contact form + direct links
-│   │   └── Footer.jsx           # Footer
-│   └── hooks/
-│       └── useReveal.js         # Intersection Observer scroll-reveal hook
-├── public/
-│   ├── hillary.jpg              # Profile photo
-│   └── favicon.svg              # SVG favicon
-├── next.config.js
-├── tailwind.config.js
-├── postcss.config.js
-└── package.json
+│   │   └── Footer.jsx
+│   ├── hooks/useReveal.js       # Intersection Observer scroll-reveal hook
+│   └── lib/site.js              # The site's public URL (canonical, sitemap, previews)
+└── public/
+    ├── hillary.jpg              # Profile photo
+    ├── resume.pdf
+    ├── projects/                # Project screenshots
+    └── favicon.svg
 ```
 
-## Getting Started
+## Getting started
 
-**Prerequisites:** Node.js 18+
+**Prerequisites:** Node.js 20.9+
 
 ```bash
-# Clone the repository
 git clone https://github.com/Hillary3000-web/my-portfolio-profile-.git
 cd my-portfolio-profile-
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-```bash
-# Production build
-npm run build
-npm start
-```
-
-## Environment Variables
-
-Create a `.env.local` file in the root:
-
-```env
-# Set this to your real domain once Route 53 is wired up
-# Used by metadata, sitemap.xml, and robots.txt
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-```
-
-## Deployment (AWS)
-
-The site is deployed as a static build to AWS:
-
-```
-Browser → CloudFront (CDN + HTTPS via ACM) → S3 Bucket (static files)
+npm ci
+npm run dev          # http://localhost:3000
 ```
 
 ```bash
-# Build static output
-npm run build
-
-# Sync to S3 (replace with your bucket name)
-aws s3 sync out/ s3://your-bucket-name --delete
-
-# Invalidate CloudFront cache
-aws cloudfront create-invalidation --distribution-id YOUR_DIST_ID --paths "/*"
+npm run build        # static site in out/
 ```
 
-Custom domain via Route 53 is the planned next step.
+## Environment variables
+
+Set these in `.env.local` locally, and in the Vercel project settings for production.
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_FORMSPREE_ID` | The Formspree form ID the contact form posts to |
+| `NEXT_PUBLIC_SITE_URL` | Optional. The public URL used for the canonical link, social previews, `sitemap.xml` and `robots.txt`. Defaults to the Vercel URL; set it when moving to a custom domain |
+
+## Deployment
+
+```
+git push → GitHub Actions (build + audit) → Vercel → CDN over HTTPS
+```
+
+Vercel builds and deploys every push to `main`, and creates a preview for every pull request.
+Next on the list: serve the same static build from AWS S3 + CloudFront with a custom domain.
 
 ## Contact
 
@@ -119,7 +101,3 @@ Custom domain via Route 53 is the planned next step.
 - **LinkedIn**: [chukwuma-hillary](https://linkedin.com/in/chukwuma-hillary-318b09337)
 - **GitHub**: [Hillary3000-web](https://github.com/Hillary3000-web)
 - **Location**: Port Harcourt, Nigeria
-
----
-
-Built by Hillary Chukwuma Prince
