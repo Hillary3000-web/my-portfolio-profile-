@@ -8,7 +8,7 @@
 
 Personal portfolio for Hillary Chukwuma Prince, a backend engineer based in Port Harcourt, Nigeria.
 
-**Live:** [my-portfolio-profile-tpnb.vercel.app](https://my-portfolio-profile-tpnb.vercel.app)
+**Live:** [hillaryprince.com](https://hillaryprince.com)
 
 ## Tech stack
 
@@ -84,7 +84,7 @@ Set these in `.env.local` locally, and in the Vercel project settings for produc
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_FORMSPREE_ID` | The Formspree form ID the contact form posts to |
-| `NEXT_PUBLIC_SITE_URL` | Optional. The public URL used for the canonical link, social previews, `sitemap.xml` and `robots.txt`. Defaults to the Vercel URL; set it when moving to a custom domain |
+| `NEXT_PUBLIC_SITE_URL` | Optional. The public URL used for the canonical link, social previews, `sitemap.xml` and `robots.txt`. Defaults to https://hillaryprince.com |
 
 ## Deployment
 
@@ -93,7 +93,7 @@ git push → GitHub Actions (build + audit) → Vercel → CDN over HTTPS
 ```
 
 Vercel builds and deploys every push to `main`, and creates a preview for every pull request.
-Next on the list: serve the same static build from AWS S3 + CloudFront with a custom domain.
+Served at [hillaryprince.com](https://hillaryprince.com). Next on the list: serve the same static build from AWS S3 + CloudFront.
 
 ## Contact
 
