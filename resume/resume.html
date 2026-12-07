@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+  Source of public/resume.pdf. Edit this file, then rebuild the PDF:
+  open it in Chrome → Print → Destination "Save as PDF", Paper A4, Margins "Default",
+  tick "Background graphics", and save over public/resume.pdf.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hillary Chukwuma Prince — Resume</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1c1917; font-size: 10pt; line-height: 1.4; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 10px; }
+  h1 { font-size: 21pt; letter-spacing: .5px; margin: 0; }
+  .title { color: #12716A; font-weight: 600; font-size: 11pt; margin-top: 2px; }
+  .contact { color: #57534e; font-size: 9pt; margin-top: 5px; }
+  .contact span + span::before { content: " | "; color: #a8a29e; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #12716A; border-bottom: 1.2px solid #d6d3d1; padding-bottom: 2px; margin: 13px 0 6px; }
+  .item { margin-bottom: 8px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row b { font-size: 10.3pt; }
+  .meta { color: #57534e; font-size: 9pt; white-space: nowrap; }
+  .sub { color: #57534e; font-style: italic; font-size: 9pt; }
+  ul { margin: 3px 0 0; padding-left: 16px; }
+  li { margin: 1.5px 0; }
+  .skills div { margin: 2px 0; display: grid; grid-template-columns: 118px 1fr; }
+  .skills b { font-weight: 700; }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HILLARY CHUKWUMA PRINCE</h1>
+  <div class="title">Backend Engineer · Cloud &amp; DevOps</div>
+  <div class="contact">
+    <span>Port Harcourt, Nigeria</span><span>princehillary813@gmail.com</span><span><a href="https://hillaryprince.com">hillaryprince.com</a></span>
+  </div>
+  <div class="contact">
+    <span><a href="https://linkedin.com/in/chukwuma-hillary-318b09337">linkedin.com/in/chukwuma-hillary-318b09337</a></span><span><a href="https://github.com/Hillary3000-web">github.com/Hillary3000-web</a></span>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Backend-focused developer and Computer Science student at FUTO (CGPA 3.83/5.00) who builds and ships full-stack
+applications end to end, from API and database design to CI/CD and deployment. Experienced with Go, Django and NestJS,
+with hands-on AWS serverless work and GitHub Actions pipelines. Working toward AWS Solutions Architect Associate.
+Seeking an internship or industrial training placement in backend, cloud or DevOps engineering.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <div><b>Languages:</b><span>Go, Python, TypeScript, JavaScript, SQL</span></div>
+  <div><b>Backend:</b><span>Gin, Django / DRF, NestJS, Node.js / Express, Flask, REST APIs, JWT / OAuth2, WebSockets, Celery</span></div>
+  <div><b>Databases:</b><span>PostgreSQL, Supabase, DynamoDB, Firestore, Redis; sqlc, schema migrations (goose)</span></div>
+  <div><b>Cloud &amp; DevOps:</b><span>AWS (Lambda, API Gateway, DynamoDB, S3, IAM, Amplify), GitHub Actions CI/CD, Vercel, Render, Git, Linux CLI</span></div>
+  <div><b>Frontend:</b><span>React, Next.js, Tailwind CSS, Progressive Web Apps</span></div>
+</div>
+
+<h2>Experience</h2>
+
+<div class="item">
+  <div class="row"><b>Full Stack Engineer Intern — CodeAlpha</b><span class="meta">Apr 2026 – May 2026</span></div>
+  <div class="sub">Remote</div>
+  <ul>
+    <li>Completed a full-stack web development internship, building web applications with JavaScript.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>Backend Developer (Contract) — Nexusbotix</b><span class="meta">Mar 2026</span></div>
+  <div class="sub">Remote</div>
+  <ul>
+    <li>Built the Channels module from scratch with NestJS and Firestore, the foundation for real-time messaging.</li>
+    <li>Diagnosed and fixed a critical undefined-field bug in Firestore document handling that blocked channel creation.</li>
+    <li>Delivered through feature branches and pull requests, resolving merge conflicts with a distributed team.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>Frontend Developer (Contract) — Remote Client</b><span class="meta">Feb 2026</span></div>
+  <div class="sub">Remote</div>
+  <ul>
+    <li>Built a PDF document editor with drag-and-drop field placement.</li>
+    <li>Refactored shared state into a context-based pattern, removing prop drilling across components.</li>
+    <li>Developed a video dashboard with drag-and-drop column reordering (React DnD).</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>Web Development Intern (SIWES) — CTVET</b><span class="meta">Oct 2025 – Nov 2025</span></div>
+  <div class="sub">Remote · Students Industrial Work Experience Scheme</div>
+  <ul>
+    <li>Built websites with WordPress as part of the SIWES industrial training programme.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="item">
+  <div class="row"><b>FlowState — Productivity App</b><span class="meta"><a href="https://flow-state-liart.vercel.app">flow-state-liart.vercel.app</a></span></div>
+  <div class="sub">Go (Gin), sqlc, PostgreSQL (Supabase), React 19, PWA, GitHub Actions</div>
+  <ul>
+    <li>Built a tasks, habits and focus-timer app end to end: a Go REST API with type-safe SQL and JWT + Google sign-in.</li>
+    <li>Set up GitHub Actions CI that lints, tests and builds both apps and applies, rolls back and re-applies every database migration.</li>
+    <li>Made it an installable Progressive Web App with an offline-ready shell and a guided onboarding tour.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>Serverless URL Shortener — AWS</b><span class="meta"><a href="https://github.com/Hillary3000-web/serverless-url-shortener">github.com/Hillary3000-web/serverless-url-shortener</a></span></div>
+  <div class="sub">AWS Lambda (Python), API Gateway, DynamoDB, Amplify</div>
+  <ul>
+    <li>Built a fully serverless URL shortener on AWS that scales to zero: API Gateway → Lambda → DynamoDB, frontend on Amplify.</li>
+    <li>Debugged Lambda failures through CloudWatch logs and configured CORS between the frontend and the API.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>MediRemit — Cross-Border Healthcare Payments</b><span class="meta"><a href="https://mediremit-frontend.vercel.app">mediremit-frontend.vercel.app</a></span></div>
+  <div class="sub">Node.js / Express, PostgreSQL (Supabase), Interswitch Payment API, React · Interswitch × Enyata Buildathon</div>
+  <ul>
+    <li>Built solo in one hackathon weekend: a platform for Nigerians abroad to pay Nigerian hospitals directly.</li>
+    <li>Integrated Interswitch sandbox payments and webhooks; designed a multi-currency transaction schema.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>SentimentIQ — Sentiment Analysis</b><span class="meta"><a href="https://sentiment-analysis-g0cf.onrender.com">sentiment-analysis-g0cf.onrender.com</a></span></div>
+  <div class="sub">Python, Flask, scikit-learn, NLP · CSC309 AI course project</div>
+  <ul>
+    <li>Trained Naive Bayes and Logistic Regression text classifiers (about 82% accuracy) served through a live Flask API.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>UniHub — Student Results Portal</b><span class="meta">In development</span></div>
+  <div class="sub">Django REST Framework, React, PostgreSQL, JWT</div>
+  <ul>
+    <li>Student and advisor roles, bulk result upload from Excel, and automatic CGPA calculation on the Nigerian grading scale.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+
+<div class="item">
+  <div class="row"><b>B.Tech. Computer Science — Federal University of Technology, Owerri (FUTO)</b><span class="meta">2024 – 2028 (expected)</span></div>
+  <div class="sub">CGPA 3.83 / 5.00 · Coursework: Data Structures, Database Management, Software Engineering, Computer Networking, Web Technologies, AI &amp; Machine Learning</div>
+</div>
+
+<div class="item">
+  <div class="row"><b>ALX Backend Engineering Programme — ALX Africa</b><span class="meta">Graduated Mar 2026</span></div>
+</div>
+
+<div class="item">
+  <div class="row"><b>AWS Certified Solutions Architect – Associate (SAA-C03)</b><span class="meta">In progress</span></div>
+</div>
+
+<h2>Leadership</h2>
+
+<div class="item">
+  <div class="row"><b>Secretary General — ASICTS (Association of ICT Students), FUTO</b><span class="meta">Apr 2026 – Present</span></div>
+  <ul>
+    <li>Elected to lead records and communications for the executive council; driving hackathons and coding workshops.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><b>Director of Welfare — ASICTS, FUTO</b><span class="meta">Sep 2025 – Apr 2026</span></div>
+  <ul>
+    <li>Liaised between students and faculty on welfare matters and organised large student events.</li>
+  </ul>
+</div>
+
+</body>
+</html>
