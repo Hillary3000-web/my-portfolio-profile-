@@ -63,7 +63,7 @@ export default function About() {
           </div>
 
           <div className="flex flex-wrap gap-2 mt-8 reveal" style={{ transitionDelay: '0.18s' }}>
-            {['Port Harcourt, NG', 'Open to remote', 'Graduating Jan 2028', 'Open to relocation'].map(t => (
+            {['Port Harcourt, NG', 'Open to remote', 'Graduating 2028', 'Open to relocation'].map(t => (
               <span key={t} className="font-mono text-xs text-muted bg-rule/60 px-3 py-1.5 rounded-full">
                 {t}
               </span>
