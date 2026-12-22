@@ -3,10 +3,13 @@ module.exports = {
   content: [
     './src/app/**/*.{js,jsx,ts,tsx}',
     './src/components/**/*.{js,jsx,ts,tsx}',
+    './src/wild/**/*.{js,jsx,ts,tsx}',
+    './src/home/**/*.{js,jsx,ts,tsx}',
   ],
   theme: {
     extend: {
       colors: {
+        line:         'var(--line)',
         canvas:       '#F7F5F2',
         ink:          '#111110',
         muted:        '#78766F',

@@ -33,7 +33,7 @@ jobs:
         run: npm run build
 
       - name: Check the export
-        run: test -f out/index.html && test -f out/sitemap.xml && test -f out/robots.txt
+        run: test -f out/index.html && test -f out/classic/index.html && test -f out/motion/index.html && test -f out/sitemap.xml && test -f out/robots.txt
 
       - name: Audit dependencies
         run: npm audit --audit-level=high

@@ -1,27 +1,5 @@
-import { Syne, Inter, Space_Mono } from 'next/font/google'
-import './globals.css'
-import { SITE_URL } from '../lib/site'
-
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-})
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-space-mono',
-  display: 'swap',
-})
+// Shared by all three root layouts (chooser, classic, motion).
+import { SITE_URL } from './site'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,7 +27,7 @@ export const metadata = {
   },
 }
 
-const jsonLd = {
+export const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Hillary Chukwuma Prince',
@@ -66,18 +44,11 @@ const jsonLd = {
   },
 }
 
-export default function RootLayout({ children }) {
+export function JsonLd() {
   return (
-    <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className={`${syne.variable} ${inter.variable} ${spaceMono.variable}`}>
-        {children}
-      </body>
-    </html>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
   )
 }

@@ -10,5 +10,11 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    ...['classic', 'motion'].map(v => ({
+      url: `${SITE_URL}/${v}/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    })),
   ]
 }
