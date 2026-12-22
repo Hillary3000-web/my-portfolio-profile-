@@ -26,15 +26,15 @@ const spaceMono = Space_Mono({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
-  title: 'Hillary Chukwuma Prince | Backend Engineer & Cloud Developer',
+  title: 'Hillary Chukwuma Prince | Web & Backend Developer',
   description:
-    'Backend engineer with 1+ year of production experience in Go, Django, NestJS, and Node.js. Transitioning to cloud infrastructure (AWS). Open to remote roles.',
-  keywords: ['backend engineer', 'cloud developer', 'Go', 'Django', 'NestJS', 'Node.js', 'GitHub Actions', 'AWS', 'Nigeria', 'remote developer'],
+    'Web and backend developer in Port Harcourt, Nigeria. I build web apps with React, Node.js and Go, and put websites live on their own .com with SSL. Open to remote roles and freelance work.',
+  keywords: ['web developer', 'backend engineer', 'website on custom domain', 'React', 'Node.js', 'Go', 'Django', 'GitHub Actions', 'Port Harcourt', 'Nigeria', 'remote developer'],
   authors: [{ name: 'Hillary Chukwuma Prince' }],
   openGraph: {
-    title: 'Hillary Chukwuma Prince | Backend Engineer',
+    title: 'Hillary Chukwuma Prince | Web & Backend Developer',
     description:
-      'Backend engineer transitioning to cloud. Built AI platforms, fintech apps, and ML systems. Open to remote roles.',
+      'I build web apps and put websites live on their own .com with SSL. See my projects and get in touch.',
     url: '/',
     siteName: 'Hillary Chukwuma Prince',
     images: [{ url: '/hillary.jpg', width: 800, height: 600, alt: 'Hillary Chukwuma Prince' }],
@@ -43,8 +43,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hillary Chukwuma Prince | Backend Engineer',
-    description: 'Backend engineer transitioning to cloud. Open to remote roles.',
+    title: 'Hillary Chukwuma Prince | Web & Backend Developer',
+    description: 'I build web apps and put websites live on their own .com with SSL.',
     images: ['/hillary.jpg'],
   },
 }
