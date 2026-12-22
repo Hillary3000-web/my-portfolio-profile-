@@ -1,6 +1,9 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { VIEW_KEY } from '../lib/view'
+
+const toMotion = () => { try { localStorage.setItem(VIEW_KEY, 'motion') } catch {} }
 
 const links = ['About', 'Projects', 'Infrastructure', 'Contact']
 
@@ -38,6 +41,10 @@ export default function Nav() {
               {l}
             </a>
           ))}
+          <a href="/motion/" onClick={toMotion}
+            className="font-mono text-xs uppercase tracking-widest text-accent border border-accent/40 px-3 py-2 hover:bg-accent hover:text-canvas transition-colors duration-200">
+            Motion view ✦
+          </a>
           <a href="#contact"
             className="font-sans text-sm font-medium text-canvas bg-ink px-4 py-2 hover:bg-accent transition-colors duration-200">
             Hire me
@@ -62,6 +69,9 @@ export default function Nav() {
           ))}
           <a href="#contact" className="block text-sm font-medium text-accent" onClick={() => setOpen(false)}>
             Hire me &rarr;
+          </a>
+          <a href="/motion/" onClick={toMotion} className="block font-mono text-xs uppercase tracking-widest text-muted pt-2 border-t border-rule">
+            Switch to motion view ✦
           </a>
         </div>
       )}
