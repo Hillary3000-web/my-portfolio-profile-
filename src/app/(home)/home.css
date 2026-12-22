@@ -44,11 +44,25 @@
   .half:hover, .half:focus-visible { flex-grow: 1.35; }
 }
 @media (max-width: 767px) {
-  .chooser { grid-template-columns: 1fr; }
-  .chooser-head { position: static; padding-bottom: 1.5rem; background: #F7F5F2; }
-  .half { padding: 3.5rem 7vw 4rem; }
+  /* Phones: both choices fit on the first screen, stacked, no scrolling needed. */
+  .chooser { display: flex; flex-direction: column; height: 100svh; min-height: 34rem; }
+  .chooser-head { position: static; padding: 1.1rem 6vw .9rem; background: #F7F5F2; border-bottom: 1px solid #E4E1DB; }
+  .chooser-head h1 { font-size: clamp(1.35rem, 6.6vw, 1.8rem) !important; margin-top: .35rem; }
+  .chooser-head p:last-child { margin-top: .35rem; font-size: .8rem; }
+  .half { flex: 1 1 0; min-height: 0; padding: 1rem 7vw; }
+  .half-inner { min-height: 0; }
+  .half h2 { font-size: clamp(2rem, 10.5vw, 2.9rem); margin-top: .5rem; }
+  .half p { margin-top: .6rem; font-size: .85rem; line-height: 1.4; }
+  .cta-classic, .cta-motion { margin-top: .9rem; padding: .7rem 1.1rem; font-size: .85rem; }
+  .pill-classic, .pill-motion { position: absolute; top: 0; right: 0; margin-top: 0; }
   .half-classic { border-right: 0; border-bottom: 1px solid #E4E1DB; }
-  .chooser-foot { position: static; background: #8ED1FC; padding-top: .5rem; }
+  .blob-a { width: 26vmin; height: 26vmin; top: 10%; }
+  .blob-b { width: 12vmin; height: 12vmin; left: auto; right: 12%; bottom: 10%; }
+  .chooser-foot { display: none; }
+}
+/* Very short phones: drop the descriptions so the buttons stay on screen. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .half p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .blob { animation: none; }
