@@ -55,7 +55,7 @@ export default function Chooser() {
         <div className="half-inner">
           <span className="block font-mono text-[11px] uppercase tracking-[0.25em] text-[#14141F]">02 · Motion</span>
           <h2 className="font-toon toon-title leading-[0.9] mt-4">Loud and<br />moving</h2>
-          <p className="mt-5 max-w-[30ch] text-[#14141F]/80">Every section animates as you scroll. Same work, more fun. Best on a laptop.</p>
+          <p className="mt-5 max-w-[30ch] text-[#14141F]/80">Every section animates as you scroll. Same work, more fun.</p>
           <span className="cta-motion">
             Open motion <span aria-hidden className="inline-block transition-transform duration-300 group-hover:rotate-12">✦</span>
           </span>
